@@ -1,0 +1,134 @@
+.forecast {
+  flex: 1 0 150px;
+  min-height: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(14px, 2.4vw, 28px);
+}
+
+.forecast-days {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--muted) transparent;
+}
+
+@media (min-width: 780px) {
+  .forecast {
+    align-self: start;
+    min-height: 180px;
+    max-height: 100%;
+  }
+}
+
+.forecast h2 {
+  margin: 0 0 12px;
+  font-size: 1.25rem;
+}
+
+.forecast-day {
+  border-top: 1px solid var(--line);
+}
+
+.forecast-day summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.2fr) auto 12px;
+  align-items: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 0 5px;
+  border-radius: 8px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.forecast-day summary:hover,
+.forecast-day[open] summary {
+  background: var(--line);
+}
+
+.forecast-day summary img {
+  width: 34px;
+  height: 34px;
+  background: var(--icon-surface);
+  border-radius: 50%;
+}
+
+.forecast-day summary::-webkit-details-marker {
+  display: none;
+}
+
+.forecast-day summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid var(--muted);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.forecast-day[open] summary::after {
+  transform: rotate(225deg);
+}
+
+.forecast-description {
+  color: var(--muted);
+  text-transform: capitalize;
+}
+
+.forecast-range {
+  display: flex;
+  gap: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.forecast-range > span {
+  color: var(--muted);
+}
+
+.forecast-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 12px;
+  margin: 0 0 16px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.forecast-details dt {
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+.forecast-details dd {
+  margin: 4px 0 0;
+  font-weight: 600;
+}
+
+@media (max-width: 520px), (min-width: 780px) and (max-width: 1000px) {
+  .forecast-day summary {
+    grid-template-columns: auto minmax(0, 1fr) auto 12px;
+    gap: 2px 8px;
+    padding: 6px 0;
+  }
+
+  .forecast-day summary img,
+  .forecast-range,
+  .forecast-day summary::after {
+    grid-row: 1 / span 2;
+  }
+
+  .forecast-day summary img { grid-column: 1; }
+  .forecast-day summary > strong { grid-area: 1 / 2; }
+  .forecast-range { grid-column: 3; }
+  .forecast-day summary::after { grid-column: 4; }
+
+  .forecast-description {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: .8rem;
+  }
+}

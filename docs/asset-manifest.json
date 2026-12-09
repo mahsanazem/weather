@@ -1,0 +1,12 @@
+{
+  "files": {
+    "main.css": "/weather/static/css/main.205b12ac.css",
+    "main.js": "/weather/static/js/main.31149cf3.js",
+    "static/js/27.91bfd20c.chunk.js": "/weather/static/js/27.91bfd20c.chunk.js",
+    "index.html": "/weather/index.html"
+  },
+  "entrypoints": [
+    "static/css/main.205b12ac.css",
+    "static/js/main.31149cf3.js"
+  ]
+}

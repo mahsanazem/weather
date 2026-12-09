@@ -1,0 +1,90 @@
+.weather {
+  box-sizing: border-box;
+  width: 100%;
+  padding: clamp(16px, 3vw, 36px);
+  align-self: start;
+  background: radial-gradient(ellipse at 87% 14%, var(--line), transparent 58%),
+    var(--surface);
+}
+
+.weather-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.weather-main > div {
+  min-width: 0;
+}
+
+.weather-main h2 {
+  margin: 0;
+  font-size: clamp(1.25rem, 4vw, 2rem);
+  overflow-wrap: anywhere;
+}
+
+.temperature {
+  margin: 8px 0;
+  font-size: clamp(3rem, 8vw, 6.25rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.07em;
+  white-space: nowrap;
+}
+
+.temperature span {
+  font-size: .48em;
+  vertical-align: top;
+  letter-spacing: -.03em;
+}
+
+.weather-description {
+  margin: 0;
+  color: var(--muted);
+  text-transform: capitalize;
+}
+
+.weather-icon {
+  box-sizing: border-box;
+  width: clamp(74px, 15vw, 138px);
+  padding: 8px;
+  height: auto;
+  background: var(--icon-surface);
+  border-radius: 50%;
+}
+
+.weather-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 24px 0 0;
+}
+
+.weather-metrics > div {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.weather-metrics dt {
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+.weather-metrics dd {
+  margin: 4px 0 0;
+  font-weight: 600;
+}
+
+@media (max-width: 540px) {
+  .weather-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 780px) {
+  .weather-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
